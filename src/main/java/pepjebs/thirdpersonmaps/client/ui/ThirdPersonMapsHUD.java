@@ -4,10 +4,9 @@ import me.shedaniel.autoconfig.AutoConfig;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
@@ -30,7 +29,7 @@ public class ThirdPersonMapsHUD implements HudElement {
     private final MapRenderState mapRenderState = new MapRenderState();
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         Minecraft client = Minecraft.getInstance();
         if (!shouldDraw(client)) return;
         boolean isPlayerLeftHanded = client.player.getMainArm() == HumanoidArm.LEFT;
@@ -78,7 +77,7 @@ public class ThirdPersonMapsHUD implements HudElement {
         }
 
         // Draw map background
-        graphics.blit(RenderPipelines.GUI_TEXTURED, MAP_CHKRBRD, x, y, 0, 0,
+        graphics.blit(GuiPipeline.TEXTURED, MAP_CHKRBRD, x, y, 0, 0,
                 mapScaling, mapScaling, mapScaling, mapScaling);
 
         // Draw map data
